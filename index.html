@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiru Pose Kelompok (7 Orang) — Arcade Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Efek Kilatan Kamera saat Waktu Habis -->
+  <div id="camera-flash" class="camera-flash"></div>
+
+  <!-- SCREEN 1: HOME / TITLE -->
+  <section id="screen-home" class="screen active">
+    <div class="arcade-bg-grid"></div>
+    <div class="hero-box">
+      <div class="badge-pill">MAKRAB EDITION • 7 ORANG / KELOMPOK</div>
+      <h1 class="neon-title">TIRU POSE<br /><span>KELOMPOK</span></h1>
+      <p class="subtitle">
+        Pilih kartu misteri, perhatikan pose & ekspresi di layar, lalu tirukan bersama 7 anggota kelompokmu sebelum waktu habis!
+      </p>
+
+      <div class="home-controls">
+        <button id="btn-start" class="btn-neon-primary">▶ MULAI GAME</button>
+        <div class="quick-config">
+          <label for="input-duration">Durasi Pose (Detik):</label>
+          <input type="number" id="input-duration" value="15" min="5" max="60" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: PAPAN PILIH KARTU REMI -->
+  <section id="screen-board" class="screen">
+    <header class="top-bar">
+      <button id="btn-back-home" class="btn-ghost">← Beranda</button>
+      <h2 class="board-title">PILIH KARTU MISTERI</h2>
+      <button id="btn-reset-cards" class="btn-ghost danger">↻ Reset Kartu</button>
+    </header>
+
+    <main id="cards-grid" class="cards-grid">
+      <!-- Kartu remi 01–08 di-generate otomatis oleh script.js -->
+    </main>
+  </section>
+
+  <!-- SCREEN 3: TAMPILAN FOTO POSE & TIMER -->
+  <section id="screen-stage" class="screen">
+    <header class="stage-header">
+      <button id="btn-back-board" class="btn-ghost">← Kembali ke Papan Kartu</button>
+      <div id="stage-card-label" class="card-indicator">KARTU #01</div>
+      <div id="timer-display" class="timer-box">15s</div>
+    </header>
+
+    <div class="stage-content">
+      <div class="photo-frame">
+        <!-- Tirai Penutup sebelum Tombol Buka Foto diklik -->
+        <div id="curtain-overlay" class="curtain-overlay">
+          <div class="curtain-inner">
+            <span class="curtain-icon">🃏</span>
+            <h3>KARTU SIAP DIBUKA</h3>
+            <p>Pastikan semua anggota kelompok sudah siap di depan!</p>
+            <button id="btn-reveal" class="btn-neon-primary">BUKA FOTO & MULAI TIMER</button>
+          </div>
+        </div>
+
+        <img id="pose-image" src="" alt="Referensi Pose Kelompok" />
+      </div>
+
+      <!-- Progress Bar Timer -->
+      <div class="timer-bar-wrapper">
+        <div id="timer-bar-fill" class="timer-bar-fill"></div>
+      </div>
+
+      <!-- Status Waktu Habis -->
+      <div id="timeup-banner" class="timeup-banner hidden">
+        📸 WAKTU HABIS! TAHAN POSE KALIAN SEKARANG!
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
